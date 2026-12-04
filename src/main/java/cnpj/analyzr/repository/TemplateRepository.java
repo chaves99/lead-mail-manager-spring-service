@@ -1,4 +1,4 @@
-package cnpj.analyzr.template;
+package cnpj.analyzr.repository;
 
 import java.util.HashMap;
 import java.util.List;
@@ -9,6 +9,7 @@ import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
 
+import cnpj.analyzr.payload.Template;
 import lombok.RequiredArgsConstructor;
 
 @Repository

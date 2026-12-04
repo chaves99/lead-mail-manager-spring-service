@@ -7,15 +7,15 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import cnpj.analyzr.campaign.row.CampaignRow;
-import cnpj.analyzr.campaign.row.CampaignRowRepository;
 import cnpj.analyzr.controller.LeadController.LeadCreationRequest;
 import cnpj.analyzr.controller.LeadController.LeadResponse;
+import cnpj.analyzr.payload.CampaignRow;
 import cnpj.analyzr.payload.DashboardStatusRecord;
 import cnpj.analyzr.payload.DashboardStatusRecord.EmailStatus;
 import cnpj.analyzr.payload.DashboardStatusRecord.LeadTotal;
 import cnpj.analyzr.payload.LeadFilterRecord;
 import cnpj.analyzr.payload.LeadRecord;
+import cnpj.analyzr.repository.CampaignRowRepository;
 import cnpj.analyzr.repository.LeadRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -29,9 +29,9 @@ public class LeadService {
     private final CampaignRowRepository campaignRowRepository;
 
     public LeadResponse fetch(LeadFilterRecord filter) {
-        List<LeadRecord> body = leadRepository.find(filter);
+        List<LeadRecord> leads = leadRepository.find(filter);
         int count = leadRepository.count(filter);
-        return new LeadResponse(count, body);
+        return new LeadResponse(count, leads);
     }
 
     public void create(LeadCreationRequest email) {

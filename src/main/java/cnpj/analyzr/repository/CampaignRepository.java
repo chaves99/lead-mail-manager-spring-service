@@ -1,4 +1,4 @@
-package cnpj.analyzr.campaign;
+package cnpj.analyzr.repository;
 
 import java.util.List;
 import java.util.Map;
@@ -10,8 +10,8 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
-import cnpj.analyzr.campaign.entity.Campaign;
-import cnpj.analyzr.campaign.entity.res.CampaignRecordResponse;
+import cnpj.analyzr.payload.Campaign;
+import cnpj.analyzr.payload.res.CampaignRecordResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 

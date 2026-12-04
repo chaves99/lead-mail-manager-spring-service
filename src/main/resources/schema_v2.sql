@@ -1,5 +1,4 @@
--- the lead way of structure things will be
--- centered by the email
+-- the lead way of structure things will be centered by the email
 
 CREATE TABLE IF NOT EXISTS lead(
     id SERIAL PRIMARY KEY,
@@ -15,6 +14,17 @@ CREATE TABLE IF NOT EXISTS lead(
 );
 CREATE INDEX lead_id_index ON lead (id);
 CREATE INDEX lead_email_index ON lead (email);
+
+CREATE TABLE IF NOT EXISTS lead_group (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(200)
+);
+
+CREATE TABLE IF NOT EXISTS group_lead_relation (
+    lead_id BIGINT NOT NULL REFERENCES lead(id),
+    group_id BIGINT NOT NULL REFERENCES lead_group(id),
+    PRIMARY KEY (lead_id, group_id)
+);
 
 CREATE TABLE IF NOT EXISTS template(
     id BIGSERIAL PRIMARY KEY,

@@ -1,4 +1,4 @@
-package cnpj.analyzr.campaign.row;
+package cnpj.analyzr.repository;
 
 import java.sql.Date;
 import java.sql.ResultSet;
@@ -16,6 +16,7 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
+import cnpj.analyzr.payload.CampaignRow;
 import cnpj.analyzr.payload.DashboardStatusRecord.EmailStatus;
 import lombok.Builder;
 import lombok.RequiredArgsConstructor;

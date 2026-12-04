@@ -1,11 +1,11 @@
-package cnpj.analyzr.statistics;
+package cnpj.analyzr.service;
 
 import java.time.LocalDateTime;
 
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
-import cnpj.analyzr.campaign.row.CampaignRowRepository;
+import cnpj.analyzr.repository.CampaignRowRepository;
 import cnpj.analyzr.repository.LeadRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

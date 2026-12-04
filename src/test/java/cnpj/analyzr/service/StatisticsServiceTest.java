@@ -1,4 +1,4 @@
-package cnpj.analyzr.statistics;
+package cnpj.analyzr.service;
 
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -15,8 +15,8 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import cnpj.analyzr.campaign.row.CampaignRow;
-import cnpj.analyzr.campaign.row.CampaignRowRepository;
+import cnpj.analyzr.payload.CampaignRow;
+import cnpj.analyzr.repository.CampaignRowRepository;
 import cnpj.analyzr.repository.LeadRepository;
 
 @ExtendWith(MockitoExtension.class)

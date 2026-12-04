@@ -1,4 +1,4 @@
-package cnpj.analyzr.campaign;
+package cnpj.analyzr.service;
 
 import java.util.List;
 import java.util.Optional;
@@ -10,17 +10,17 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-import cnpj.analyzr.campaign.entity.req.CampaignExecuteRecordRequest;
-import cnpj.analyzr.campaign.entity.res.CampaignDetailsRecordResponse;
-import cnpj.analyzr.campaign.row.CampaignRow;
-import cnpj.analyzr.campaign.row.CampaignRowRepository;
-import cnpj.analyzr.campaign.row.CampaignRowRepository.CampaignRowTotalsRecord;
-import cnpj.analyzr.email.AwsSesEmailServiceImpl;
+import cnpj.analyzr.payload.CampaignRow;
 import cnpj.analyzr.payload.LeadRecord;
+import cnpj.analyzr.payload.Template;
 import cnpj.analyzr.payload.aws.AwsSesHeaderRequest;
+import cnpj.analyzr.payload.req.CampaignExecuteRecordRequest;
+import cnpj.analyzr.payload.res.CampaignDetailsRecordResponse;
+import cnpj.analyzr.repository.CampaignRepository;
+import cnpj.analyzr.repository.CampaignRowRepository;
+import cnpj.analyzr.repository.CampaignRowRepository.CampaignRowTotalsRecord;
 import cnpj.analyzr.repository.LeadRepository;
-import cnpj.analyzr.template.Template;
-import cnpj.analyzr.template.TemplateRepository;
+import cnpj.analyzr.repository.TemplateRepository;
 import cnpj.analyzr.utils.EmailUtils;
 import cnpj.analyzr.utils.EmailUtils.EmailOperationException;
 import jakarta.mail.internet.AddressException;
@@ -42,7 +42,7 @@ public class CampaignService {
     @Async("threadPoolTaskExecutor")
     public void execute(CampaignExecuteRecordRequest body) {
         log.info("execute - body:{}", body);
-        if (body.filter() == null || body.limit() == null) {
+        if (!body.isValidForExecuteCampaign()) {
             throw new ResponseStatusException(HttpStatusCode.valueOf(400));
         }
         try {
@@ -50,7 +50,9 @@ public class CampaignService {
             Template template = templateRepository.find(body.templateId())
                     .orElseThrow(() -> new ResponseStatusException(HttpStatusCode.valueOf(400)));
 
-            List<LeadRecord> leads = leadRepository.find(body.filter().withLimit(body.limit()));
+            List<LeadRecord> leads = body.leadIds() != null && !body.leadIds().isEmpty()
+                    ? leadRepository.find(body.leadIds())
+                    : leadRepository.find(body.filter().withLimit(body.limit()));
 
             Long campaignId = campaignRepository.insert(body.description(), template.id(), leads.size());
 

@@ -1,4 +1,4 @@
-package cnpj.analyzr.campaign;
+package cnpj.analyzr.controller;
 
 import java.util.List;
 
@@ -12,9 +12,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import cnpj.analyzr.campaign.entity.req.CampaignExecuteRecordRequest;
-import cnpj.analyzr.campaign.entity.res.CampaignDetailsRecordResponse;
-import cnpj.analyzr.campaign.entity.res.CampaignRecordResponse;
+import cnpj.analyzr.payload.req.CampaignExecuteRecordRequest;
+import cnpj.analyzr.payload.res.CampaignDetailsRecordResponse;
+import cnpj.analyzr.payload.res.CampaignRecordResponse;
+import cnpj.analyzr.repository.CampaignRepository;
+import cnpj.analyzr.service.CampaignService;
 import lombok.RequiredArgsConstructor;
 
 @RestController

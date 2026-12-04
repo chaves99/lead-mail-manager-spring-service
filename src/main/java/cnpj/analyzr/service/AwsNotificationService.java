@@ -4,12 +4,12 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
-import cnpj.analyzr.campaign.row.CampaignRow;
-import cnpj.analyzr.campaign.row.CampaignRowRepository;
+import cnpj.analyzr.payload.CampaignRow;
 import cnpj.analyzr.payload.LeadRecord;
-import cnpj.analyzr.repository.LeadRepository;
 import cnpj.analyzr.payload.aws.AwsSesHeaderRequest;
 import cnpj.analyzr.payload.aws.AwsSnsMessageRequest;
+import cnpj.analyzr.repository.CampaignRowRepository;
+import cnpj.analyzr.repository.LeadRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 

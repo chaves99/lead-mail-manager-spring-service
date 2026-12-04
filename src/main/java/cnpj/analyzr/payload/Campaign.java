@@ -1,4 +1,4 @@
-package cnpj.analyzr.campaign.entity;
+package cnpj.analyzr.payload;
 
 import java.time.LocalDateTime;
 

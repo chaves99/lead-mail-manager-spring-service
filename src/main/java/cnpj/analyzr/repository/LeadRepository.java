@@ -16,8 +16,8 @@ import org.springframework.stereotype.Repository;
 
 import cnpj.analyzr.controller.LeadController.LeadCreationRequest;
 import cnpj.analyzr.payload.DashboardStatusRecord.LeadTotal;
-import cnpj.analyzr.payload.LeadFilterRecord.NameTypeFilter;
 import cnpj.analyzr.payload.LeadFilterRecord;
+import cnpj.analyzr.payload.LeadFilterRecord.NameTypeFilter;
 import cnpj.analyzr.payload.LeadRecord;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -235,15 +235,32 @@ public class LeadRepository {
     private Map<String, Object> buildQuery(LeadFilterRecord filter, StringBuilder query) {
         Map<String, Object> map = new HashMap<>();
 
-        // REMOVING UNREACHABLE LEADS
+        if (filter.groupIdExclude() != null && !filter.groupIdExclude().isEmpty()) {
+            boolean first = true;
+            String groupIdFiltering = "";
+            for (Long groupId : filter.groupIdExclude()) {
+                if (first) {
+                    groupIdFiltering += groupId;
+                } else {
+                    groupIdFiltering += ", " + groupId;
+                }
+                first = false;
+            }
+
+            String groupQuery = "(SELECT lead_id FROM group_lead_relation WHERE group_id IN (" + groupIdFiltering + "))";
+            query.append(" AND l.id NOT IN ").append(groupQuery);
+        }
+
         query.append(" AND l.id > ").append(filter.lastIndex()).append(" ");
+
+        // REMOVING UNREACHABLE LEADS
         query.append(" AND (l.unreachable IS FALSE OR l.unreachable IS NULL) ");
 
         if (NameTypeFilter.NULL_NAME.equals(filter.nameTypeFilter())) {
             query.append(" AND (l.name IS NULL OR TRIM(l.name) = '') ");
         } else if (NameTypeFilter.NOT_NULL_NAME.equals(filter.nameTypeFilter())) {
             query.append(" AND l.name IS NOT NULL AND TRIM(l.name) <> '' ");
-        }else if (filter.names() != null && !filter.names().isEmpty()) {
+        } else if (filter.names() != null && !filter.names().isEmpty()) {
             boolean first = true;
             query.append(" AND (");
             for (String token : filter.names()) {
@@ -300,4 +317,3 @@ public class LeadRepository {
         return map;
     }
 }
-

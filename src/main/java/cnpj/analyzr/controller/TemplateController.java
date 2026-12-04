@@ -1,4 +1,4 @@
-package cnpj.analyzr.template;
+package cnpj.analyzr.controller;
 
 import java.util.List;
 
@@ -11,7 +11,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import cnpj.analyzr.email.AwsSesEmailServiceImpl;
+import cnpj.analyzr.payload.Template;
+import cnpj.analyzr.repository.TemplateRepository;
+import cnpj.analyzr.service.AwsSesEmailServiceImpl;
 import jakarta.mail.MessagingException;
 import lombok.RequiredArgsConstructor;
 

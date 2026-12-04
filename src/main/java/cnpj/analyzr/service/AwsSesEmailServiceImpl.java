@@ -1,4 +1,4 @@
-package cnpj.analyzr.email;
+package cnpj.analyzr.service;
 
 import java.nio.charset.StandardCharsets;
 

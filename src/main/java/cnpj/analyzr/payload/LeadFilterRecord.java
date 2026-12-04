@@ -13,13 +13,14 @@ public record LeadFilterRecord(
         Long lastIndex,
         Boolean shouldFetchUnsubscribed,
         Boolean emailOpened,
-        LocalDate sentEmailBeforeDate) {
+        LocalDate sentEmailBeforeDate,
+        List<Long> groupIdExclude) {
 
     public LeadFilterRecord withLimit(int pageSize) {
         return new LeadFilterRecord(pageSize, sentQuantity,
                 emailExclude, emailInclude, names,
                 nameTypeFilter, lastIndex, shouldFetchUnsubscribed,
-                emailOpened, sentEmailBeforeDate);
+                emailOpened, sentEmailBeforeDate, groupIdExclude);
     }
 
     public static enum NameTypeFilter {
