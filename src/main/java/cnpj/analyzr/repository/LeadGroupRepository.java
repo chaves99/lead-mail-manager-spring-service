@@ -3,6 +3,7 @@ package cnpj.analyzr.repository;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
@@ -38,8 +39,12 @@ public class LeadGroupRepository {
     }
 
     public void addLead(Long groupId, Long leadId) {
-        String sql = "INSERT INTO group_lead_relation(group_id, lead_id) VALUES(:groupId, :leadId)";
-        jdbcTemplate.update(sql, Map.of("groupId", groupId, "leadId", leadId));
+        try {
+            String sql = "INSERT INTO group_lead_relation(group_id, lead_id) VALUES(:groupId, :leadId)";
+            jdbcTemplate.update(sql, Map.of("groupId", groupId, "leadId", leadId));
+        } catch (DuplicateKeyException ignored) {
+            // lead on group already
+        }
     }
 
     public void removeLead(Long groupId, Long leadId) {

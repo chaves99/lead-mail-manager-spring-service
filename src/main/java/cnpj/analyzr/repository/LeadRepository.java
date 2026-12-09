@@ -11,7 +11,9 @@ import java.util.Optional;
 
 import org.springframework.dao.IncorrectResultSizeDataAccessException;
 import org.springframework.jdbc.CannotGetJdbcConnectionException;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
 
 import cnpj.analyzr.controller.LeadController.LeadCreationRequest;
@@ -31,6 +33,19 @@ public class LeadRepository {
 
     public void delete(Long id) {
         jdbcTemplate.update("DELETE FROM lead WHERE id = :id ", Map.of("id", id));
+    }
+
+    public Long insert(String email, String name) {
+        String sql = """
+                INSERT INTO lead(name, email) VALUES(:name, :email) ON CONFLICT(email)
+                DO UPDATE SET name = :name
+                """;
+
+        GeneratedKeyHolder generatedKeyHolder = new GeneratedKeyHolder();
+        jdbcTemplate.update(sql, new MapSqlParameterSource().addValue("name", name).addValue("email", email),
+                generatedKeyHolder);
+        return Long.valueOf(generatedKeyHolder.getKeys().get("id").toString());
+
     }
 
     public void insert(List<LeadCreationRequest> emails) {
@@ -57,6 +72,11 @@ public class LeadRepository {
                 """;
 
         return executeQueryList(sql, Map.of("ids", ids));
+    }
+
+    public void updateName(Long id, String name) {
+        String sql = "UPDATE lead SET name = :name WHERE id = :id";
+        int update = jdbcTemplate.update(sql, Map.of("name", name, "id", id));
     }
 
     public void updateOpen(Long id, int open) {
@@ -247,7 +267,8 @@ public class LeadRepository {
                 first = false;
             }
 
-            String groupQuery = "(SELECT lead_id FROM group_lead_relation WHERE group_id IN (" + groupIdFiltering + "))";
+            String groupQuery = "(SELECT lead_id FROM group_lead_relation WHERE group_id IN (" + groupIdFiltering
+                    + "))";
             query.append(" AND l.id NOT IN ").append(groupQuery);
         }
 
