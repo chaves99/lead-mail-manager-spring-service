@@ -76,4 +76,10 @@ public class LeadGroupRepository {
         jdbcTemplate.update(sqlRelation, Map.of("groupId", groupId));
         jdbcTemplate.update(sqlGroupTable, Map.of("groupId", groupId));
     }
+
+    public void removeLeadFromAllGroups(Long leadId) {
+        jdbcTemplate.update(
+                "DELETE FROM group_lead_relation WHERE lead_id = :leadId",
+                Map.of("leadId", leadId));
+    }
 }

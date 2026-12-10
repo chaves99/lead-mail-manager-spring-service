@@ -89,6 +89,12 @@ public class LeadGroupController {
         return ResponseEntity.ok().build();
     }
 
+    @DeleteMapping("/lead/{email}")
+    public ResponseEntity<?> removeLeadFromAllGroups(@PathVariable String email) {
+        leadRepository.find(email).ifPresent(lead -> groupRepository.removeLeadFromAllGroups(lead.id()));
+        return ResponseEntity.ok().build();
+    }
+
     public static record AddNewLeadRecord(String email, String name) {
     }
 
